@@ -8,15 +8,18 @@
 </head>
 <body>
 <form action="{{ route('login') }}" method="POST">
+  @csrf
   <!-- Email input -->
   <div data-mdb-input-init class="form-outline mb-4">
-    <input type="email" id="form2Example1" class="form-control" />
+    <input type="email" id="form2Example1" class="form-control" name="email" />
+    @error('email') <p>{{ $message }}</p> @enderror
     <label class="form-label" for="form2Example1">Email address</label>
   </div>
 
   <!-- Password input -->
   <div data-mdb-input-init class="form-outline mb-4">
-    <input type="password" id="form2Example2" class="form-control" />
+    <input type="password" id="form2Example2" class="form-control" name="password" />
+    @error('password') <p>{{ $message }}</p> @enderror
     <label class="form-label" for="form2Example2">Password</label>
   </div>
 
@@ -37,11 +40,11 @@
   </div>
 
   <!-- Submit button -->
-  <button  type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-primary w-100 mb-4">Sign in</button>
+  <button  type="Submit" data-mdb-button-init data-mdb-ripple-init class="btn btn-primary w-100 mb-4">Sign in</button>
 
   <!-- Register buttons -->
   <div class="text-center">
-    <p>Not a member? <a href="#!">Register</a></p>
+    <p>Not a member? <a href="/register">Register</a></p>
     <p>or sign up with:</p>
     <button  type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-link btn-floating mx-1">
       <i class="fab fa-facebook-f"></i>
