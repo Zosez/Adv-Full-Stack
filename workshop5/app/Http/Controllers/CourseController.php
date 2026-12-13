@@ -78,4 +78,21 @@ class CourseController extends Controller
 
         return redirect()->route('courses.index');
     }
+    public function search(Request $request)
+    {
+        $search = $request->query('search');
+        $user = auth()->user();
+
+        $query = $user->is_admin
+            ? Course::latest()
+            : $user->courses()->latest();
+
+        if (!empty($search)) {
+            $query->where('name', 'LIKE', '%' . $search . '%');
+        }
+
+        $courses = $query->get();
+
+        return response()->json($courses);
+    }
 }

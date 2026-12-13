@@ -59,4 +59,36 @@ class StudentController extends Controller
             'date_of_birth' => 'nullable|date',
         ];
     }
+
+
+    public function data(Request $request)
+    {
+        $search = $request->query('search');
+        $page = max(1, (int) $request->query('page', 1));
+        $perPage = 10;
+
+        $query = Student::latest();
+
+        if (!empty($search)) {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'LIKE', '%' . $search . '%')
+                ->orWhere('email', 'LIKE', '%' . $search . '%')
+                ->orWhere('phone', 'LIKE', '%' . $search . '%');
+            });
+        }
+
+        $totalStudents = $query->count();
+        $lastPage = max(1, (int) ceil($totalStudents / $perPage));
+
+        $students = $query
+            ->skip(($page - 1) * $perPage)
+            ->take($perPage)
+            ->get();
+
+        return response()->json([
+            'students' => $students,
+            'current_page' => $page,
+            'last_page' => $lastPage,
+        ]);
+    }
 }
