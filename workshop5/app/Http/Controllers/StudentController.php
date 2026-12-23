@@ -8,9 +8,7 @@ class StudentController extends Controller
 {
     public function index()
     {
-        return view('student.list', [
-            'students' => Student::all(),
-        ]);
+        return view("student.list");
     }
     public function create()
     {
