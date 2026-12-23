@@ -11,7 +11,7 @@ use App\Http\Controllers\StudentController;
 
 // Public route
 Route::get('/', function () {
-    return view('welcome');
+    return view('auth.login');
 });
 
 
