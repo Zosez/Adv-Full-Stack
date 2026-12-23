@@ -1,1 +1,0 @@
-<?php /**PATH /home/kashyap/advstack/projects/workshop4/resources/views/components/footer.blade.php ENDPATH**/ ?>
